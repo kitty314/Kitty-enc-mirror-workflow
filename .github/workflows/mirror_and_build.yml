@@ -69,7 +69,7 @@ jobs:
   
       steps:
         - name: Checkout
-          uses: actions/checkout@v4
+          uses: actions/checkout@v7
           with:
             fetch-depth: 0
             repository: kitty314/Kitty-enc
@@ -223,7 +223,7 @@ jobs:
             Compress-Archive -Path target/release/kitty_enc.exe -DestinationPath dist/kitty_enc-${{ matrix.target }}-${{ matrix.crt }}.zip
   
         - name: Upload artifact
-          uses: actions/upload-artifact@v4
+          uses: actions/upload-artifact@v7
           with:
             name: kitty_enc-${{ matrix.target }}-${{ matrix.crt }}
             path: dist/
@@ -235,13 +235,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
           fetch-tags: true
   
       - name: Download artifacts
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           path: artifacts/
           merge-multiple: true
@@ -269,7 +269,7 @@ jobs:
       
   
       - name: Upload Release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         if: ${{ success() }}
         with:
           tag_name: ${{ github.event.inputs.version }}
