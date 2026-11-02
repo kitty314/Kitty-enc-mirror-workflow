@@ -74,7 +74,13 @@ jobs:
             fetch-depth: 0
             repository: kitty314/Kitty-enc
             ref: main
-  
+
+        - name: Update Rust
+          run: |
+            rustup update
+            cargo update
+
+            
         # Linux/macOS 构建
         - name: Build (Linux/macOS)
           if: matrix.target != 'windows-amd64' && matrix.target != 'linux-riscv64' && matrix.crt == 'dynamic'
@@ -280,6 +286,5 @@ jobs:
             ## 不兼容更新
             - 0.5.24-*及以后的版本与0.5.23不兼容，各版本之间也可能不兼容
             ## ${{ github.event.inputs.version }}测试版
-            - 修复: 特定条件下任意文件模式附加密码无效
-            - 修复: 单核cpu有可能出现内存耗尽
+
 
