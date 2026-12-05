@@ -1,0 +1,30 @@
+name: Mirror opencode-desktop-mtls
+
+on:
+  workflow_dispatch:
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Mirror repository
+        env:
+          MTLS_MIRROR: ${{ secrets.MTLS_MIRROR }}
+        run: |
+          set -euo pipefail
+
+          cat > "$RUNNER_TEMP/git-askpass.sh" <<'EOF'
+          #!/bin/sh
+          case "$1" in
+            Username*) echo x-access-token ;;
+            Password*) echo "$MTLS_MIRROR" ;;
+          esac
+          EOF
+          chmod +x "$RUNNER_TEMP/git-askpass.sh"
+
+          git clone --mirror https://gitea.com/Kitty314/opencode-desktop-mtls.git
+          cd opencode-desktop-mtls.git
+
+          GIT_ASKPASS="$RUNNER_TEMP/git-askpass.sh" \
+          GIT_TERMINAL_PROMPT=0 \
+          git push --mirror https://github.com/kitty314/opencode-desktop-mtls.git
